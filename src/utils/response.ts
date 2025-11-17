@@ -1,6 +1,6 @@
 import { Response } from 'express';
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   message: string;
   data?: T;
@@ -36,5 +36,5 @@ export const sendError = (
     success: false,
     message,
     error,
-  } as ApiResponse);
+  } as ApiResponse<undefined>);
 };

@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request } from 'express';
 import morgan from 'morgan';
 import { loggerStream } from '../utils/logger';
 import config from '../config/config';
@@ -14,36 +14,7 @@ export const httpLogger = morgan(
   config.NODE_ENV === 'production' ? productionFormat : developmentFormat,
   {
     stream: loggerStream,
-    skip: (req: Request) => {
-      // Skip logging for health check endpoints in production
-      if (config.NODE_ENV === 'production' && req.originalUrl === '/health') {
-        return true;
-      }
-      return false;
-    },
+    skip: (req: Request) =>
+      config.NODE_ENV === 'production' && req.originalUrl === '/health',
   }
 );
-
-// Request logging middleware for debugging
-export const requestLogger = (req: Request, res: Response, next: NextFunction): void => {
-  if (config.NODE_ENV === 'development') {
-    console.log(`📍 ${req.method} ${req.originalUrl}`, {
-      query: req.query,
-      body: req.body,
-      params: req.params,
-    });
-  }
-  next();
-};
-
-// Response time middleware
-export const responseTime = (req: Request, res: Response, next: NextFunction): void => {
-  const startTime = Date.now();
-  
-  res.on('finish', () => {
-    const duration = Date.now() - startTime;
-    res.set('X-Response-Time', `${duration}ms`);
-  });
-  
-  next();
-};

@@ -7,7 +7,7 @@ A minimal yet robust Node.js and TypeScript backend boilerplate with Express.js.
 ```bash
 # Clone and install
 git clone <your-repo-url>
-cd node-backend-boilerplate
+cd node-typescript-boilerplate
 npm install
 
 # Copy environment variables
@@ -106,7 +106,7 @@ RATE_LIMIT_MAX_REQUESTS=100
 - Errors automatically logged and formatted
 - Stack traces shown only in development
 
-## 📦 Deployment
+## Deployment
 
 ```bash
 # Build for production
@@ -124,7 +124,7 @@ Built-in features:
 - Request rate limiting
 - Health checks for monitoring
 
-## 🚀 Future Updates
+## Future Updates
 
 To keep this boilerplate current:
 

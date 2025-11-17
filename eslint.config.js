@@ -23,6 +23,8 @@ export default [
       '@typescript-eslint/no-unused-vars': ['error', { 'argsIgnorePattern': '^_' }],
       'prefer-const': 'error',
       'no-console': 'warn',
+      // TypeScript already checks for undefined variables, so disable this JS rule
+      'no-undef': 'off',
     },
   },
   {
