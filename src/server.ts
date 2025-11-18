@@ -20,9 +20,7 @@ async function startServer(): Promise<void> {
     app.listen(config.PORT, () => {
       logger.info(`Server is running on port ${config.PORT}`);
       logger.info(`Environment: ${config.NODE_ENV}`);
-      logger.info(`Health check: http://localhost:${config.PORT}/health`);
-      logger.info(`API endpoints: http://localhost:${config.PORT}${config.API_PREFIX}`);
-      logger.info(`Test endpoints: http://localhost:${config.PORT}${config.API_PREFIX}/test`);
+      logger.info(`Health check: http://localhost:${config.PORT}/api/v1/health`);
     });
     
     const gracefulShutdown = (signal: string) => {

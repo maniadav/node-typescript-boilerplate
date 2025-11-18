@@ -9,7 +9,6 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 
 // Import routes
 import healthRoutes from './routes/healthRoutes';
-import testRoutes from './routes/testRoutes';
 
 class App {
   public app: Application;
@@ -23,71 +22,54 @@ class App {
 
   private initializeMiddleware(): void {
     // Security middleware
-    this.app.use(helmet({
-      crossOriginEmbedderPolicy: false,
-    }));
-    
+    this.app.use(
+      helmet({
+        crossOriginEmbedderPolicy: false,
+      })
+    );
+
     // CORS middleware
-    this.app.use(cors({
-      origin: config.CORS_ORIGIN.split(',').map(origin => origin.trim()),
-      credentials: true,
-      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
-    }));
-    
+    this.app.use(
+      cors({
+        origin: config.CORS_ORIGIN.split(',').map(origin => origin.trim()),
+        credentials: true,
+        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+      })
+    );
+
     // Compression middleware
     this.app.use(compression());
-    
+
     // Body parsing middleware
     this.app.use(express.json({ limit: '10mb' }));
     this.app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-    
+
     // Logging middleware
     this.app.use(httpLogger);
-    
+
     // Rate limiting middleware
     this.app.use(rateLimiter);
   }
 
   private initializeRoutes(): void {
-    // Health check routes (no API prefix)
+    // Health check route (accessible at /health for monitoring tools)
     this.app.use('/health', healthRoutes);
     
     // API routes with prefix
     const apiRouter = express.Router();
-    
-    // Test routes
-    apiRouter.use('/test', testRoutes);
-    
-    // API status endpoint
-    apiRouter.get('/', (req: Request, res: Response) => {
-      res.json({
-        success: true,
-        message: 'API is running successfully',
-        version: process.env.npm_package_version || '1.0.0',
-        timestamp: new Date().toISOString(),
-        endpoints: {
-          health: '/health',
-          test: `${config.API_PREFIX}/test`,
-        },
-      });
-    });
+    apiRouter.use('/health', healthRoutes);
     
     // Mount API router
     this.app.use(config.API_PREFIX, apiRouter);
-    
+
     // Root endpoint
     this.app.get('/', (req: Request, res: Response) => {
       res.json({
         success: true,
-        message: 'Welcome to Node.js Backend Boilerplate',
+        message: 'Node.js Backend API',
         version: process.env.npm_package_version || '1.0.0',
         environment: config.NODE_ENV,
-        endpoints: {
-          api: config.API_PREFIX,
-          health: '/health',
-          test: `${config.API_PREFIX}/test`,
-        },
       });
     });
   }
@@ -95,7 +77,7 @@ class App {
   private initializeErrorHandling(): void {
     // 404 handler
     this.app.use(notFoundHandler);
-    
+
     // Global error handler
     this.app.use(errorHandler);
   }

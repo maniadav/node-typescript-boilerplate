@@ -11,12 +11,3 @@ export const healthCheck = asyncHandler(async (req: Request, res: Response) => {
   
   sendSuccess(res, healthData, 'Health check completed');
 });
-
-export const readinessCheck = asyncHandler(async (req: Request, res: Response) => {
-  const response = {
-    ready: true,
-    timestamp: new Date().toISOString(),
-  };
-  
-  sendSuccess(res, response, 'Service is ready');
-});
